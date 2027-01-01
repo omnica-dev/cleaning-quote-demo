@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Cleaning Quote — Omnica Get Booked</title>
+<meta name="description" content="The cleaning piece of the Omnica Get Booked bundle: four answers, an honest price range, then book it. Example pricing — your rates are configured in. Pricing: landing $249, Get Booked bundle $449, starter $499, business $749, booking tool 14-day pilot then $49/mo/location, care $49/$79/$99/mo.">
+<meta name="theme-color" content="#0E4D2E">
+<meta property="og:type" content="website"><meta property="og:title" content="Instant Cleaning Quote — Omnica Get Booked">
+<meta property="og:description" content="Part of the Omnica Get Booked bundle. Clear pricing, no surprises. Demo: sending simulated.">
+<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F7F0DD;color:#17251c;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:1.25rem}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#0E4D2E;font-size:.8rem}
+.card{background:#fff;border:1px solid #e3d9bd;border-radius:16px;padding:1.1rem;margin:1rem 0}
+.btn{display:inline-block;background:#0E4D2E;color:#F7F0DD;padding:.7rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid #0E4D2E;cursor:pointer;font:inherit}
+.btn.primary{background:#E39A2D;border-color:#E39A2D;color:#3a2703}.btn.ghost{background:transparent;color:#0E4D2E}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.price{font-size:2.2rem;font-weight:800;color:#0E4D2E}.sim{background:#fdf3da;border:1px solid #E39A2D;border-radius:12px;padding:.7rem 1rem}
+input,select,textarea{width:100%;padding:.6rem;border:1px solid #c9bd97;border-radius:10px;font:inherit;margin:.25rem 0 .7rem;box-sizing:border-box}
+label{font-weight:600}.error{color:#b00020;font-weight:600}.fine{font-size:.85rem;color:#5a6b5f}
+:focus-visible{outline:3px solid #E39A2D;outline-offset:2px}</style></head>
+<body><main class="wrap">
+<p class="eyebrow">Omnica · Get Booked bundle</p><h1>Instant quote. No surprises.</h1><p>The cleaning piece of the Omnica Get Booked bundle: four answers, an honest price range, then book it. Example pricing — your rates are configured in.</p>
+<p><a class="btn ghost" href="index.html">← Back to the demo</a></p>
+<form class="card" id="f" novalidate><h2>Your instant quote</h2>
+<label for="beds">Bedrooms</label><input id="beds" type="number" min="0" max="8" value="2">
+<label for="baths">Bathrooms</label><input id="baths" type="number" min="1" max="6" value="1">
+<label for="type">Clean type</label><select id="type"><option value="1">Standard clean</option><option value="1.6">Deep clean</option><option value="1.9">Move in / out</option></select>
+<label for="freq">Frequency</label><select id="freq"><option value="0">One-time</option><option value="0.1">Monthly (−10%)</option><option value="0.15">Every 2 weeks (−15%)</option><option value="0.2">Weekly (−20%)</option></select>
+<p class="price" id="est" aria-live="polite"></p>
+<label for="name">Your name *</label><input id="name" autocomplete="name">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email">
+<label for="phone">or phone</label><input id="phone" type="tel" autocomplete="tel">
+<p class="error" id="err" role="alert"></p><p id="ok" aria-live="polite"></p>
+<button class="btn primary" type="submit">Book this clean →</button>
+<p class="sim"><strong>Simulated:</strong> nothing is sent; your quote is saved in this browser (shared with the React bundle's My Activity on the same origin).</p></form>
+<script>const est=()=>{const v=(95+ +beds.value*35+ +baths.value*40)*+type.value*(1-+freq.value);document.getElementById('est').textContent='$'+Math.round(v).toLocaleString()+'–$'+Math.round(v*1.2).toLocaleString()+' per visit, example';};[beds,baths,type,freq].forEach(el=>el.oninput=est);est();
+f.onsubmit=e=>{e.preventDefault();const m=validContact(name.value,email.value,phone.value);err.textContent=m;if(m)return;const id=saveLead('Quote','Cleaning quote',beds.value+' bed / '+baths.value+' bath for '+name.value.trim()+'. Simulated send.');ok.textContent='Saved locally (simulated send). Reference '+id;};</script>
+<section class="card"><h2>Pricing, in the open</h2><div class="grid">
+<div><p class="price">$249</p><p>Campaign landing page</p></div>
+<div><p class="price">$449</p><p>Get Booked bundle: landing + quote + booking</p></div>
+<div><p class="price">$499 / $749</p><p>Starter site / Business site</p></div>
+<div><p class="price">$49/mo</p><p>Booking tool after 14-day pilot, per location. Care plans $49/$79/$99/mo.</p></div></div>
+<p><a class="btn primary" href="mailto:asearerdev@gmail.com?subject=Omnica%20Get%20Booked">Email asearerdev@gmail.com →</a></p>
+<p class="fine">Final quote confirmed in writing before any work or payment. Don't see what you need? Ask us!</p></section>
+<footer class="fine">Omnica by Alonza Searer — omni, we can build anything · asearerdev@gmail.com · Demo/example data; sending and payments simulated. No customers or testimonials are claimed. Full bundle: codepen-demos React app, route #/get-booked.</footer>
+</main><script>
+const KEY='omnica.getbooked.v1';
+function saveLead(type,title,summary){try{const r=JSON.parse(localStorage.getItem(KEY)||'[]');const id=type.slice(0,3).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();r.unshift({id,type,title,summary,status:'New',createdAt:new Date().toISOString(),data:{}});localStorage.setItem(KEY,JSON.stringify(r));return id;}catch(e){return 'LOCAL';}}
+function validContact(name,email,phone){if(name.trim().length<2)return 'Please enter your name.';if(!email.trim()&&!phone.trim())return 'Add an email or phone so we can reply.';if(email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()))return 'That email does not look complete.';return '';}
+</script></body></html>

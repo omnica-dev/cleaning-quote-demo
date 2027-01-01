@@ -17,6 +17,15 @@ Instant-quote calculator demo for cleaning companies: price in seconds, no phone
 - Clear, itemized pricing presentation
 - Lead-capture ready layout
 
+## Get Booked bundle
+
+`get-booked.html` is this demo's polished conversion page in the Omnica
+Get Booked bundle (landing $249 · bundle $449 · starter $499 · business
+$749 · booking tool 14-day pilot then $49/mo/location · care
+$49/$79/$99/mo; contact asearerdev@gmail.com). The full bundle site is
+in `omnica-dev/codepen-demos` `react/` (`#/get-booked`). Sending is
+simulated and labeled; see `docs/GET-BOOKED.md` for live gates.
+
 ## Status & honest labels
 
 This repository is labeled **Demo**. Prototype/Demo/simulated
